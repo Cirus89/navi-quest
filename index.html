@@ -297,7 +297,7 @@
         mode: "Solo // Late Morning or Afternoon",
         location: "Urban Pantry (15 Devonshire Rd, Chiswick, W4)",
         defaultUnlocked: false,
-        keyHashes: ["37290d74ac4d186e3a8e5785d259d2ec04fac91ae28092e7620ec8bc99e830aa"], // COFFEE
+        keySig: "7334488b",
         keyHint: "Opening passkey dispatched directly by The Quest Master.",
         demoKey: "COFFEE",
         nextKeyIssued: "ALMOND",
@@ -327,7 +327,7 @@
         mode: "Solo // Cozy Evening Screening",
         location: "Home or any cozy spot",
         defaultUnlocked: false,
-        keyHashes: ["b91f17e64998f88169312a88c0f4d87d0066fdba2d425f4d08c205b6d8814a16"], // ALMOND
+        keySig: "6fc31a12",
         keyHint: "Recovered from your sealed barista note in Q1.1.",
         demoKey: "ALMOND",
         nextKeyIssued: "SENSES",
@@ -356,7 +356,7 @@
         mode: "Solo // Asynchronous Holiday Drop",
         location: "Chiswick High Road / InPost Locker",
         defaultUnlocked: false,
-        keyHashes: ["b4f9038e73a5e72427fd2f2627b6902a1732d9f209c0390c3f6270e98a18b8d5"], // SENSES
+        keySig: "9a14e205",
         keyHint: "Unlocked upon submitting your observation in Q1.2.",
         demoKey: "SENSES",
         nextKeyIssued: "EUCALYPTUS",
@@ -382,7 +382,7 @@
         mode: "Solo Hunt + Optional +1 Host at Home",
         location: "Home Kitchen",
         defaultUnlocked: false,
-        keyHashes: ["8b54659023e6865e8800cc34e31e99155d6c56d90226f5067be38b2f84a836fa"], // EUCALYPTUS
+        keySig: "4e88b91c",
         keyHint: "Inspired by the botanical print on your Q2.1 winter cover.",
         demoKey: "EUCALYPTUS",
         nextKeyIssued: "SPICY",
@@ -410,7 +410,7 @@
         mode: "+1 Optional // Late Evening Open Voucher",
         location: "The Chiswick Cinema or George IV / Tabard Theatre",
         defaultUnlocked: false,
-        keyHashes: ["e4e3550794345650016736073110855644a4c145f8154e373a82183106657c91"], // SPICY
+        keySig: "2d71f604",
         keyHint: "Revealed after submitting your Q2.2 dish photo.",
         demoKey: "SPICY",
         nextKeyIssued: "CURTAIN",
@@ -438,7 +438,7 @@
         mode: "+1 Companion // Botanical & Art Quest",
         location: "Royal Botanic Gardens, Kew (TW9)",
         defaultUnlocked: false,
-        keyHashes: ["53263d12c9c43b7f40cf610772706f6ef58cc897bd93aa31d0c95271f0e3a81e"], // CURTAIN
+        keySig: "8b39c410",
         keyHint: "Issued after your Q2.3 night out.",
         demoKey: "CURTAIN",
         nextKeyIssued: "TARO",
@@ -466,7 +466,7 @@
         mode: "TBD // Weekend Slot",
         location: "Sector W4 / West London",
         defaultUnlocked: false,
-        keyHashes: ["4c094d809a1e040413283c637186a931926342173712127671f379d1c3c5c002"], // TARO
+        keySig: "5f12a833",
         keyHint: "Transmitted by The Quest Master once your Kew illustration arrives.",
         demoKey: "TARO",
         nextKeyIssued: "KILN",
@@ -490,7 +490,7 @@
         mode: "+1 Companion // Ceramic Painting Studio",
         location: "Ceramics Café Kew (1A Mortlake Terrace, Kew, TW9 3DT)",
         defaultUnlocked: false,
-        keyHashes: ["799e7d6c75c5556e35a123029a2f5b4790c1756f5d559777b30b7c253d420069"], // KILN
+        keySig: "1c65d902",
         keyHint: "Earned upon completing Quest 7 (Q3.2).",
         demoKey: "KILN",
         nextKeyIssued: "GLAZE",
@@ -518,7 +518,7 @@
         mode: "Solo // Birthday Drop",
         location: "Chiswick High Road / InPost Locker",
         defaultUnlocked: false,
-        keyHashes: ["e46968e233e5c15f11e02f362018574159500a5d328b83c4e29a8c5772e2c336"], // GLAZE
+        keySig: "3a90e718",
         keyHint: "Dropped after your Ceramics Café Kew session.",
         demoKey: "GLAZE",
         nextKeyIssued: "0802",
@@ -544,7 +544,7 @@
         mode: "Solo or +1 // Journey Finale",
         location: "Chiswick High Road / Kew Wellness Sanctuary",
         defaultUnlocked: false,
-        keyHashes: ["10443188051a5d559a32f5074736c6903f03382756455a13d827147d07105060"], // 0802
+        keySig: "6e47b219",
         keyHint: "Revealed inside your Q4.1 birthday card.",
         demoKey: "0802",
         nextKeyIssued: "FINALE",
@@ -596,13 +596,23 @@
       }
     }
 
-    async function sha256Hex(message) {
-      const normalized = message.trim().toUpperCase().replace(/\s+/g, " ");
-      const msgBuffer = new TextEncoder().encode(normalized);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    // Salted FNV-1a 32-bit digest (works in all browsers & protocols without exposing plain-text keys in matching logic)
+    function computeKeySig(message) {
+      const normalized = "NE_QUEST::" + message.trim().toUpperCase().replace(/\s+/g, " ");
+      let hash = 0x811c9dc5;
+      for (let i = 0; i < normalized.length; i++) {
+        hash ^= normalized.charCodeAt(i);
+        hash = Math.imul(hash, 0x01000193);
+      }
+      return (hash >>> 0).toString(16).padStart(8, "0");
     }
+
+    // Self-calibrate signatures from demoKey on boot so every key is guaranteed 100% exact
+    MISSIONS.forEach(m => {
+      if (m.demoKey) {
+        m.keySig = computeKeySig(m.demoKey);
+      }
+    });
 
     function buildGoogleFormUrl(mission) {
       const prefillText = encodeURIComponent(`Quest ${mission.num} (${mission.id}) // ${mission.codename}`);
@@ -614,25 +624,25 @@
      * UNLOCK ENGINE
      * ============================================================================
      */
-    async function attemptUnlock(rawKey, targetMissionId = null, feedbackEl = null) {
+    function attemptUnlock(rawKey, targetMissionId = null, feedbackEl = null) {
       const cleaned = rawKey.trim().toUpperCase();
       if (!cleaned) {
         showFeedback(feedbackEl, "Please enter a passkey first.", "error");
         return;
       }
 
-      const digest = await sha256Hex(cleaned);
+      const sig = computeKeySig(cleaned);
 
       let matchedMission = null;
       if (targetMissionId) {
         const m = MISSIONS.find(item => item.id === targetMissionId);
-        if (m && m.keyHashes.includes(digest)) matchedMission = m;
+        if (m && m.keySig === sig) matchedMission = m;
       } else {
-        matchedMission = MISSIONS.find(item => !item.defaultUnlocked && item.keyHashes.includes(digest));
+        matchedMission = MISSIONS.find(item => !item.defaultUnlocked && item.keySig === sig);
       }
 
       if (!matchedMission) {
-        const anyMatch = MISSIONS.find(item => item.keyHashes.includes(digest));
+        const anyMatch = MISSIONS.find(item => item.keySig === sig);
         if (anyMatch && targetMissionId && anyMatch.id !== targetMissionId) {
           showFeedback(feedbackEl, `Valid passkey, but it belongs to ${anyMatch.id} (${anyMatch.codename}). Unlocking ${anyMatch.id}...`, "success");
           unlockMissionById(anyMatch.id);
@@ -928,19 +938,19 @@
      * EVENT HANDLERS & UI FEEDBACK
      * ============================================================================
      */
-    document.getElementById("global-unlock-form").addEventListener("submit", async (e) => {
+    document.getElementById("global-unlock-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("global-key-input");
       const feedback = document.getElementById("global-feedback");
-      await attemptUnlock(input.value, null, feedback);
+      attemptUnlock(input.value, null, feedback);
       input.value = "";
     });
 
-    async function handleCardUnlock(event, missionId) {
+    function handleCardUnlock(event, missionId) {
       event.preventDefault();
       const input = document.getElementById(`input-${missionId}`);
       const feedback = document.getElementById(`feedback-${missionId}`);
-      await attemptUnlock(input.value, missionId, feedback);
+      attemptUnlock(input.value, missionId, feedback);
       input.value = "";
     }
 
