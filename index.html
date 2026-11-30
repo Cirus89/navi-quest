@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quest Journey Portal // Project N.E.</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: JetBrains Mono & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            terminal: {
+              bg: '#0b1712',
+              surface: '#12241c',
+              surfaceLight: '#183026',
+              border: '#256a4b',
+              brass: '#d4af37',
+              brassDim: '#9e8022',
+              text: '#eef5f0',
+              muted: '#93b8a6'
+            }
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0b1712] text-[#eef5f0] font-sans antialiased min-h-screen selection:bg-[#d4af37] selection:text-[#0b1712]">
+
+  <!-- Top Sticky Telemetry Header -->
+  <header class="sticky top-0 z-40 bg-[#0b1712]/95 backdrop-blur-md border-b border-[#256a4b]/60 shadow-lg">
+    <div class="max-w-3xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4af37] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-[#d4af37]"></span>
+          </span>
+          <div>
+            <h1 class="font-mono text-sm sm:text-base font-bold tracking-wider text-[#eef5f0]">
+              QUEST JOURNEY <span class="text-[#d4af37]">PORTAL</span>
+            </h1>
+            <p class="font-mono text-[11px] text-[#93b8a6] tracking-wider">
+              Adventurer Navi, Chiswick (London)
+            </p>
+          </div>
+        </div>
+
+        <!-- Telemetry Progress Pill -->
+        <div class="flex items-center gap-3 bg-[#12241c] border border-[#256a4b] rounded-xl px-3 py-1.5">
+          <div class="text-right">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-[#93b8a6]">Clues Unlocked</div>
+            <div class="font-mono text-xs sm:text-sm font-bold text-[#d4af37]">
+              <span id="unlocked-count">0</span> / 10 Clues Unlocked
+            </div>
+          </div>
+          <div class="w-16 sm:w-24 h-2 bg-[#0b1712] rounded-full overflow-hidden border border-[#256a4b]/50">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-[#256a4b] to-[#d4af37] transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl mx-auto px-4 pt-6 pb-20 space-y-8">
+
+    <!-- Welcome & Global Decryption Console -->
+    <section class="bg-[#12241c] border border-[#256a4b] rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+      <div class="flex items-center justify-between border-b border-[#256a4b]/50 pb-3 mb-4">
+        <span class="font-mono text-xs tracking-widest uppercase text-[#d4af37]">
+          // CALL TO ADVENTURE :: CHISWICK & WEST LONDON
+        </span>
+        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#256a4b]/30 text-[#93b8a6] border border-[#256a4b]/60">
+          10-WEEK QUEST PATH
+        </span>
+      </div>
+
+      <p class="text-sm sm:text-base text-[#eef5f0]/90 leading-relaxed mb-5">
+        Greetings, <strong class="text-[#d4af37]">Adventurer Navi</strong>. A ten-week treasure hunt awaits across Chiswick and West London—a trail of hidden passkeys, cozy treats, small mysteries, and creative detours laid out for you to explore entirely at your own pace. All ten chapters sit sealed below; once The Quest Master dispatches your opening passkey—and whenever you recover a new key along the trail—enter it into the console to unlock what lies ahead.
+      </p>
+
+      <!-- Global Decryption Input Bar -->
+      <div class="bg-[#0b1712] border border-[#256a4b] rounded-xl p-3 sm:p-4">
+        <label for="global-key-input" class="block font-mono text-xs uppercase tracking-wider text-[#93b8a6] mb-2">
+          Clue Decryption Console
+        </label>
+        <form id="global-unlock-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input 
+            type="text" 
+            id="global-key-input" 
+            placeholder="ENTER RECOVERED PASSKEY..." 
+            autocomplete="off"
+            class="flex-1 bg-[#12241c] border border-[#256a4b] focus:border-[#d4af37] focus:outline-none rounded-xl px-4 py-3 font-mono text-sm uppercase tracking-wider text-[#eef5f0] placeholder-[#93b8a6]/40 transition-colors"
+          />
+          <button 
+            type="submit" 
+            class="bg-[#d4af37] hover:bg-[#e2c04d] active:scale-[0.99] text-[#0b1712] font-mono font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 rounded-xl transition-all cursor-pointer shadow-md"
+          >
+            Unlock Clue
+          </button>
+        </form>
+        <div id="global-feedback" class="hidden mt-2.5 font-mono text-xs px-3 py-2 rounded-lg"></div>
+      </div>
+
+      <!-- Phase Filter Pills -->
+      <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-[#256a4b]/40">
+        <button onclick="setPhaseFilter('ALL')" data-filter="ALL" class="phase-filter-btn active-filter font-mono text-xs px-3 py-1.5 rounded-lg border border-[#d4af37] bg-[#d4af37]/15 text-[#d4af37] cursor-pointer transition">
+          ALL 10 QUESTS
+        </button>
+        <button onclick="setPhaseFilter('P1')" data-filter="P1" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border border-[#256a4b] bg-[#0b1712] text-[#93b8a6] hover:border-[#d4af37]/60 cursor-pointer transition">
+          PHASE 1: FINAL STRETCH OF 2026
+        </button>
+        <button onclick="setPhaseFilter('P2')" data-filter="P2" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border border-[#256a4b] bg-[#0b1712] text-[#93b8a6] hover:border-[#d4af37]/60 cursor-pointer transition">
+          PHASE 2: HOLIDAYS
+        </button>
+        <button onclick="setPhaseFilter('P3')" data-filter="P3" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border border-[#256a4b] bg-[#0b1712] text-[#93b8a6] hover:border-[#d4af37]/60 cursor-pointer transition">
+          PHASE 3: BACK TO BUSY WEEKS
+        </button>
+        <button onclick="setPhaseFilter('P4')" data-filter="P4" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border border-[#256a4b] bg-[#0b1712] text-[#93b8a6] hover:border-[#d4af37]/60 cursor-pointer transition">
+          PHASE 4: BIRTHDAY & VALENTINE'S
+        </button>
+      </div>
+    </section>
+
+    <!-- Clues & Briefings Feed Container -->
+    <div id="missions-container" class="space-y-8"></div>
+
+  </main>
+
+  <!-- Footer / Organizer Controls -->
+  <footer class="border-t border-[#256a4b]/60 bg-[#0b1712] py-8 px-4">
+    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#93b8a6]">
+      <div>
+        QUEST JOURNEY PORTAL // PROJECT N.E.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="togglePreviewKeysModal()" class="px-3 py-1.5 rounded-lg border border-[#256a4b] hover:border-[#d4af37] text-[#93b8a6] hover:text-[#d4af37] transition cursor-pointer">
+          Demo / Preview All 10 Quests
+        </button>
+        <button onclick="toggleSetupModal()" class="px-3 py-1.5 rounded-lg border border-[#256a4b] hover:border-[#d4af37] text-[#93b8a6] hover:text-[#d4af37] transition cursor-pointer">
+          GitHub Pages & Google Forms Setup Guide
+        </button>
+        <button onclick="openResetModal()" class="px-3 py-1.5 rounded-lg border border-red-900/70 hover:border-red-500 text-red-400/80 hover:text-red-300 transition cursor-pointer">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Demo / Preview All 10 Quests -->
+  <div id="preview-keys-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#12241c] border border-[#d4af37] rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#256a4b] pb-3 mb-4">
+        <h3 class="font-mono text-sm font-bold text-[#d4af37] uppercase tracking-wider">
+          // QUEST MASTER PREVIEW KEYS (10 QUESTS)
+        </h3>
+        <button onclick="togglePreviewKeysModal()" class="text-[#93b8a6] hover:text-white font-mono text-lg px-2 cursor-pointer">&times;</button>
+      </div>
+      <p class="text-xs text-[#93b8a6] mb-4 leading-relaxed">
+        Use these passkeys to inspect any clue in the portal before publishing your live GitHub Pages site. All keys are validated client-side via SHA-256 digests so plain-text passwords never appear in the clue registry.
+      </p>
+      <div class="space-y-2 font-mono text-xs" id="preview-keys-list">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="mt-5 pt-4 border-t border-[#256a4b]/60 flex justify-between items-center">
+        <button onclick="unlockAllForPreview()" class="bg-[#256a4b] hover:bg-[#2f825d] text-white px-4 py-2 rounded-xl font-mono text-xs cursor-pointer transition">
+          Preview All 10 Quests Now
+        </button>
+        <button onclick="togglePreviewKeysModal()" class="bg-[#0b1712] border border-[#256a4b] text-[#eef5f0] px-4 py-2 rounded-xl font-mono text-xs cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Deploy & Google Form Setup Guide -->
+  <div id="setup-guide-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#12241c] border border-[#256a4b] rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#256a4b] pb-3 mb-4">
+        <h3 class="font-mono text-sm font-bold text-[#d4af37] uppercase tracking-wider">
+          // GITHUB PAGES & GOOGLE FORMS SETUP GUIDE
+        </h3>
+        <button onclick="toggleSetupModal()" class="text-[#93b8a6] hover:text-white font-mono text-lg px-2 cursor-pointer">&times;</button>
+      </div>
+      <div class="space-y-4 text-xs sm:text-sm text-[#eef5f0]/90 leading-relaxed">
+        <div class="bg-[#0b1712] border border-[#256a4b]/70 rounded-xl p-4">
+          <h4 class="font-mono font-bold text-[#d4af37] mb-1">1. Two-Way Verification Wired In</h4>
+          <p class="text-[#93b8a6]">
+            Your Google Form (<code class="text-[#d4af37]">1FAIpQLSfAV1XwpHtzI3Gsr44_nfUDS_Z_S4Rp6by1_bRFxEVnBTQPTg</code>) is already wired into every quest's verification button with pre-filled parameter <code class="text-[#d4af37]">entry.357776921</code>. Make sure your form is set to <strong class="text-[#eef5f0]">Published</strong> in Google Forms!
+          </p>
+        </div>
+
+        <div class="bg-[#0b1712] border border-[#256a4b]/70 rounded-xl p-4">
+          <h4 class="font-mono font-bold text-[#d4af37] mb-1">2. Host for Free on GitHub Pages</h4>
+          <ol class="list-decimal list-inside space-y-1.5 text-[#93b8a6]">
+            <li>Create a public repository on GitHub (e.g., <code class="text-[#eef5f0]">quest-journey-portal</code>).</li>
+            <li>Upload this file renamed strictly as <code class="text-[#d4af37]">index.html</code>.</li>
+            <li>Go to <strong class="text-[#eef5f0]">Settings &rarr; Pages</strong>, select <strong class="text-[#eef5f0]">Deploy from a branch</strong> (<code class="text-[#eef5f0]">main</code> / <code class="text-[#eef5f0]">/root</code>), and click <strong class="text-[#eef5f0]">Save</strong>.</li>
+            <li>As you finalize later chapters (like <code class="text-[#d4af37]">Q3.2</code> around Jan 10), edit <code class="text-[#d4af37]">index.html</code> directly on GitHub without changing her URL.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="mt-5 pt-4 border-t border-[#256a4b]/60 text-right">
+        <button onclick="toggleSetupModal()" class="bg-[#d4af37] text-[#0b1712] font-mono font-bold px-5 py-2 rounded-xl text-xs cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Progress Reset -->
+  <div id="reset-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#12241c] border border-red-500/70 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+      <h3 class="font-mono text-sm font-bold text-red-400 uppercase tracking-wider mb-2">
+        // CONFIRM PROGRESS RESET
+      </h3>
+      <p class="text-xs sm:text-sm text-[#eef5f0]/90 mb-5 leading-relaxed">
+        This will clear all locally saved passkey unlocks and verification checkmarks from this browser, returning the portal to its initial sealed state (<code class="text-[#d4af37]">0 / 10</code> unlocked).
+      </p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-[#256a4b] text-[#93b8a6] font-mono text-xs cursor-pointer">
+          Cancel
+        </button>
+        <button onclick="executeTerminalReset()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-mono font-bold text-xs cursor-pointer">
+          Reset Progress
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 hidden bg-[#12241c] border border-[#d4af37] text-[#eef5f0] px-4 py-3 rounded-xl shadow-2xl font-mono text-xs flex items-center justify-between gap-3">
+    <span id="toast-message">Signal verified.</span>
+    <button onclick="hideToast()" class="text-[#d4af37] font-bold px-1 cursor-pointer">&times;</button>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * ORGANIZER CONFIGURATION: GOOGLE FORMS TWO-WAY VERIFICATION
+     * ============================================================================
+     */
+    const GOOGLE_FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfAV1XwpHtzI3Gsr44_nfUDS_Z_S4Rp6by1_bRFxEVnBTQPTg/viewform?usp=pp_url&entry.357776921=";
+
+    const STORAGE_KEY = "ne_quest_portal_progress_v2";
+
+    /**
+     * ============================================================================
+     * 10-QUEST MASTER REGISTRY (Synced with Quest Roadmap // Plan Tab)
+     * Titles remain visible on the Quest Path; details stay sealed until unlocked.
+     * Passkeys are validated via SHA-256 digests.
+     * ============================================================================
+     */
+    const PHASES = [
+      {
+        id: "P1",
+        label: "PHASE 1 // FINAL STRETCH OF 2026",
+        scheduleNote: "Two opening chapters to launch the trail in December."
+      },
+      {
+        id: "P2",
+        label: "PHASE 2 // HOLIDAYS",
+        scheduleNote: "Three festive chapters spanning late December into January."
+      },
+      {
+        id: "P3",
+        label: "PHASE 3 // BACK TO BUSY WEEKS",
+        scheduleNote: "Three weekend expeditions across West London and Kew."
+      },
+      {
+        id: "P4",
+        label: "PHASE 4 // BIRTHDAY & VALENTINE'S",
+        scheduleNote: "The final two chapters of the ten-week trail."
+      }
+    ];
+
+    const MISSIONS = [
+      {
+        num: 1,
+        id: "Q1.1",
+        phase: "P1",
+        codename: "First thing first. Coffee!",
+        dateWindow: "Mon, Dec 7 – Sun, Dec 13, 2026",
+        mode: "Solo // Late Morning or Afternoon",
+        location: "Urban Pantry (15 Devonshire Rd, Chiswick, W4)",
+        defaultUnlocked: false,
+        keyHashes: ["37290d74ac4d186e3a8e5785d259d2ec04fac91ae28092e7620ec8bc99e830aa"], // COFFEE
+        keyHint: "Opening passkey dispatched directly by The Quest Master.",
+        demoKey: "COFFEE",
+        nextKeyIssued: "ALMOND",
+        briefing: `
+          <div class="mb-3 p-3 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/40 text-xs font-mono text-[#d4af37]">
+            <strong>QUEST WINDOW / TIME CONDITION:</strong> Must take place strictly between <strong>Monday, 07 December 2026 – Sunday, 13 December 2026</strong>. The counter code phrase will only be active during this window.
+          </div>
+          <p><strong>Location:</strong> Urban Pantry (15 Devonshire Rd, Chiswick, W4).</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Explicitly tell the barista the code phrase <span class="font-mono text-[#d4af37] bg-[#0b1712] px-2 py-0.5 rounded border border-[#256a4b]">"The Quest Master sent me."</span> at the counter. They should know what items are associated with this order.</p>
+          <p class="mt-2"><strong>Retrieve Your Passkey:</strong> The barista will serve your order and hand over a small note with your next passkey—and remember today's signature flavor, as it will make an appearance later in the journey.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Take a snapshot of the ordered items, log into the Quest Portal, and upload the photo via the verification link below.</p>
+        `,
+        checklist: [
+          "Visit Urban Pantry between Mon, Dec 7 and Sun, Dec 13, 2026",
+          "Say 'The Quest Master sent me.' at the counter",
+          "Collect your sealed passkey note and upload a snapshot of your order"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: false
+      },
+      {
+        num: 2,
+        id: "Q1.2",
+        phase: "P1",
+        codename: "They've got feelings.",
+        dateWindow: "Mon, Dec 14 – Sun, Dec 20, 2026",
+        mode: "Solo // Cozy Evening Screening",
+        location: "Home or any cozy spot",
+        defaultUnlocked: false,
+        keyHashes: ["b91f17e64998f88169312a88c0f4d87d0066fdba2d425f4d08c205b6d8814a16"], // ALMOND
+        keyHint: "Recovered from your sealed barista note in Q1.1.",
+        demoKey: "ALMOND",
+        nextKeyIssued: "SENSES",
+        briefing: `
+          <p><strong>Location:</strong> Home or any cozy spot (screen Episode 1 of BBC's <em>The Secret Genius of Plants</em>).</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Watch the episode and observe closely. Here is a riddle to solve your next passkey:</p>
+          <blockquote class="mt-2 pl-3 border-l-2 border-[#d4af37] italic text-[#eef5f0]/85 text-xs sm:text-sm">
+            "I have no ears, yet I flinch at the crunch of a hungry caterpillar and turn my roots toward the sound of hidden water. I have no nose, yet I sniff out my host in the dark. Watch closely—what silent faculty do plants share with us, and what is the single-word title of this episode?"
+          </blockquote>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Submit your observation/reflection (and riddle answer) in the quest submission form below to reveal your next passkey.</p>
+        `,
+        checklist: [
+          "Settle in with a cozy evening drink and watch Episode 1 of The Secret Genius of Plants",
+          "Solve the botanical riddle and submit your reflection via Google Forms",
+          "Enter the revealed passkey into the console to unlock Quest 3"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: false
+      },
+      {
+        num: 3,
+        id: "Q2.1",
+        phase: "P2",
+        codename: "Staying warm under the covers.",
+        dateWindow: "Mon, Dec 21 – Sun, Dec 27, 2026",
+        mode: "Solo // Asynchronous Holiday Drop",
+        location: "Chiswick High Road / InPost Locker",
+        defaultUnlocked: false,
+        keyHashes: ["b4f9038e73a5e72427fd2f2627b6902a1732d9f209c0390c3f6270e98a18b8d5"], // SENSES
+        keyHint: "Unlocked upon submitting your observation in Q1.2.",
+        demoKey: "SENSES",
+        nextKeyIssued: "EUCALYPTUS",
+        briefing: `
+          <p><strong>Location:</strong> Chiswick High Road / InPost Locker (collection code dispatched by The Quest Master).</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Collect your winter parcel from the locker and obtain the object inside. Take close note of the botanical illustration on the item—and keep the companion kit tucked inside safe—as both will serve as key clues later in the journey.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Take a snapshot of the object and submit it to the Quest Portal.</p>
+        `,
+        checklist: [
+          "Collect your winter parcel from the Chiswick High Road locker",
+          "Inspect the botanical emblem on your new winter warmer (and keep the enclosed kit safe)",
+          "Upload a snapshot of the object to verify completion"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: false
+      },
+      {
+        num: 4,
+        id: "Q2.2",
+        phase: "P2",
+        codename: "Some like it spicy!",
+        dateWindow: "Sun, Jan 03 – Sun, Jan 10, 2027",
+        mode: "Solo Hunt + Optional +1 Host at Home",
+        location: "Home Kitchen",
+        defaultUnlocked: false,
+        keyHashes: ["8b54659023e6865e8800cc34e31e99155d6c56d90226f5067be38b2f84a836fa"], // EUCALYPTUS
+        keyHint: "Inspired by the botanical print on your Q2.1 winter cover.",
+        demoKey: "EUCALYPTUS",
+        nextKeyIssued: "SPICY",
+        briefing: `
+          <p><strong>Location:</strong> Home Kitchen.</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Remember the signature flavor from Quest 1? Put it to work in the kitchen. Choose one of the two spiced culinary paths below (Option A: <em>Spicy Mughlai Chicken Badam Pasanda</em> or Option B: <em>Mexican Mole Almendrado</em>) and prepare a warming winter dish.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Take a snapshot of the prepared meal and submit it via Google Forms (optional: invite a friend to share the meal with). Your next passkey will be revealed upon form submission.</p>
+        `,
+        checklist: [
+          "Choose Path A (Badam Pasanda) or Path B (Mole Almendrado)",
+          "Cook your spiced almond creation (solo or with a +1 dinner guest)",
+          "Upload a dish photo via Google Forms to reveal the next passkey"
+        ],
+        hasRecipeSelector: true,
+        hasCompanionPass: true,
+        companionPassTitle: "HOST'S TABLE SUMMONS (+1 OPTIONAL)",
+        companionPassText: "This pass entitles Adventurer Navi to summon one guest of choice to her kitchen table for an experimental winter feast."
+      },
+      {
+        num: 5,
+        id: "Q2.3",
+        phase: "P2",
+        codename: "A night out, no curfew.",
+        dateWindow: "Mon, Jan 11 – Sun, Jan 17, 2027",
+        mode: "+1 Optional // Late Evening Open Voucher",
+        location: "The Chiswick Cinema or George IV / Tabard Theatre",
+        defaultUnlocked: false,
+        keyHashes: ["e4e3550794345650016736073110855644a4c145f8154e373a82183106657c91"], // SPICY
+        keyHint: "Revealed after submitting your Q2.2 dish photo.",
+        demoKey: "SPICY",
+        nextKeyIssued: "CURTAIN",
+        briefing: `
+          <p><strong>Location:</strong> The Chiswick Cinema (Chiswick High Rd) or George IV / Tabard Theatre.</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Take a well-earned night out with zero curfew. Use your evening voucher for plush sofa cinema seating or an intimate West London comedy/theatre night—solo or with a +1 of your choice.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Upload a ticket stub or evening snapshot via Google Forms to receive your next passkey.</p>
+        `,
+        checklist: [
+          "Pick an evening screening at The Chiswick Cinema or a show at George IV / Tabard Theatre",
+          "Optional: Share your +1 Evening Pass with a companion",
+          "Upload a ticket or evening snapshot via Google Forms"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: true,
+        companionPassTitle: "EVENING OUT PASS (+1 OPTIONAL)",
+        companionPassText: "Admits Adventurer Navi + 1 Guest of Choice to an evening cinema screening or West London comedy/theatre performance."
+      },
+      {
+        num: 6,
+        id: "Q3.1",
+        phase: "P3",
+        codename: "Botanical field study",
+        dateWindow: "Weekend of Jan 23 – 24, 2027 (Late Morning / Afternoon)",
+        mode: "+1 Companion // Botanical & Art Quest",
+        location: "Royal Botanic Gardens, Kew (TW9)",
+        defaultUnlocked: false,
+        keyHashes: ["53263d12c9c43b7f40cf610772706f6ef58cc897bd93aa31d0c95271f0e3a81e"], // CURTAIN
+        keyHint: "Issued after your Q2.3 night out.",
+        demoKey: "CURTAIN",
+        nextKeyIssued: "TARO",
+        briefing: `
+          <p><strong>Location:</strong> Royal Botanic Gardens, Kew (TW9).</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> First, find the living specimen illustrated on your winter cover—snap a photo of it. Next, step inside the Temperate House and make your way toward the central water feature: seek the towering tropical giant whose huge, broad heart-shaped leaves droop gently from long stalks like the ears of Africa's largest land mammal. Depending on the variety, its foliage ranges from a rich, velvety blue-green (deep jade) to a dramatic, dark smoky purple-black, traced with contrasting veins and a surface so matte it shrugs off water droplets like rolling pearls of mercury. Pause by the pond with the art kit tucked into your December parcel and sketch what you see.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Seal your finished illustration inside the pre-addressed courier envelope from your winter kit and send it off to The Quest Master. Once the courier delivers your illustration across the hemispheres, The Quest Master will inspect your field study notes and transmit your next passkey directly.</p>
+        `,
+        checklist: [
+          "Bring your Field Survey Sketch Kit & pre-addressed courier envelope from Q2.1",
+          "Photograph the living plant matching your winter cover, then sketch the pond giant in the Temperate House",
+          "Courier your finished illustration to The Quest Master and await direct passkey transmission"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: true,
+        companionPassTitle: "KEW GARDENS EXPEDITION PASS (+1 COMPANION)",
+        companionPassText: "Valid for Adventurer Navi + 1 Companion for a weekend botanical & sketching expedition at Royal Botanic Gardens, Kew."
+      },
+      {
+        num: 7,
+        id: "Q3.2",
+        phase: "P3",
+        codename: "I'm still figuring this out.",
+        dateWindow: "Mon, Jan 25 – Sun, Jan 31, 2027",
+        mode: "TBD // Weekend Slot",
+        location: "Sector W4 / West London",
+        defaultUnlocked: false,
+        keyHashes: ["4c094d809a1e040413283c637186a931926342173712127671f379d1c3c5c002"], // TARO
+        keyHint: "Transmitted by The Quest Master once your Kew illustration arrives.",
+        demoKey: "TARO",
+        nextKeyIssued: "KILN",
+        briefing: `
+          <p><strong>Status:</strong> Briefing currently being crafted by The Quest Master.</p>
+          <p class="mt-2">Check back closer to this weekend window—full coordinates and quest tasks will appear right here once finalized.</p>
+        `,
+        checklist: [
+          "Await final briefing dispatch for this weekend slot",
+          "Complete the mission and upload verification via Google Forms"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: false
+      },
+      {
+        num: 8,
+        id: "Q3.3",
+        phase: "P3",
+        codename: "Glaze & Kiln Session",
+        dateWindow: "Weekend of Feb 6 – 7, 2027 (Afternoon)",
+        mode: "+1 Companion // Ceramic Painting Studio",
+        location: "Ceramics Café Kew (1A Mortlake Terrace, Kew, TW9 3DT)",
+        defaultUnlocked: false,
+        keyHashes: ["799e7d6c75c5556e35a123029a2f5b4790c1756f5d559777b30b7c253d420069"], // KILN
+        keyHint: "Earned upon completing Quest 7 (Q3.2).",
+        demoKey: "KILN",
+        nextKeyIssued: "GLAZE",
+        briefing: `
+          <p><strong>Location:</strong> Ceramics Café Kew (1A Mortlake Terrace, Kew, TW9 3DT — just across Kew Bridge from Chiswick).</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Bring a companion along for a relaxed afternoon of ceramic painting. Choose a bisque piece (mug, bowl, or tile), paint your own design, and leave it to be glazed and kiln-fired.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Snap a photo of your painted creation before firing and upload it to the Quest Portal to reveal your next passkey.</p>
+        `,
+        checklist: [
+          "Head across Kew Bridge to Ceramics Café Kew with a +1 companion",
+          "Paint your chosen ceramic piece (studio fees & pottery covered)",
+          "Upload a photo of your painted piece via Google Forms to drop the next passkey"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: true,
+        companionPassTitle: "CERAMIC STUDIO PASS (+1 COMPANION)",
+        companionPassText: "Admits Adventurer Navi + 1 Companion to Ceramics Café Kew for an afternoon ceramic painting session."
+      },
+      {
+        num: 9,
+        id: "Q4.1",
+        phase: "P4",
+        codename: "Happy Birthday!",
+        dateWindow: "Monday, 8 February 2027",
+        mode: "Solo // Birthday Drop",
+        location: "Chiswick High Road / InPost Locker",
+        defaultUnlocked: false,
+        keyHashes: ["e46968e233e5c15f11e02f362018574159500a5d328b83c4e29a8c5772e2c336"], // GLAZE
+        keyHint: "Dropped after your Ceramics Café Kew session.",
+        demoKey: "GLAZE",
+        nextKeyIssued: "0802",
+        briefing: `
+          <p><strong>Location:</strong> Chiswick High Road / InPost Locker.</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Happy Birthday, Adventurer Navi! Retrieve your birthday parcel from the locker using the collection code sent by The Quest Master.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Open your birthday card inside the parcel—your final passkey is waiting inside.</p>
+        `,
+        checklist: [
+          "Retrieve your birthday parcel on Monday, 8 February 2027",
+          "Find the passkey tucked inside your birthday card",
+          "Enter the final passkey into the console to unlock Quest 10"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: false
+      },
+      {
+        num: 10,
+        id: "Q4.2",
+        phase: "P4",
+        codename: "Sanctuary & Recovery",
+        dateWindow: "Tue, Feb 09 – Sun, Feb 14, 2027",
+        mode: "Solo or +1 // Journey Finale",
+        location: "Chiswick High Road / Kew Wellness Sanctuary",
+        defaultUnlocked: false,
+        keyHashes: ["10443188051a5d559a32f5074736c6903f03382756455a13d827147d07105060"], // 0802
+        keyHint: "Revealed inside your Q4.1 birthday card.",
+        demoKey: "0802",
+        nextKeyIssued: "FINALE",
+        briefing: `
+          <p><strong>Location:</strong> Chiswick High Road / Kew Wellness Sanctuary.</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Ten weeks of clues, coffee, spices, sketches, and ceramics culminate here. Enjoy a pre-arranged 60-minute Deep Tissue, Aromatherapy, or Hot Stone Massage voucher—simply book your preferred slot and show up to unwind.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> No tasks required—just relax and enjoy the finale of your ten-week adventure.</p>
+        `,
+        checklist: [
+          "Use your pre-arranged spa voucher to book your 60-minute massage",
+          "Show up, unwind, and celebrate completing all 10 quests!"
+        ],
+        hasRecipeSelector: false,
+        hasCompanionPass: false
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * STATE & CRYPTO UTILITIES (Safe Storage Wrapper for Sandboxed Previews)
+     * ============================================================================
+     */
+    let state = {
+      unlockedIds: [],
+      completedIds: [],
+      selectedRecipe: "A",
+      activePhase: "ALL"
+    };
+
+    function safeLoadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.unlockedIds)) {
+            state = { ...state, ...parsed };
+          }
+        }
+      } catch (e) {
+        // Sandboxed iframe fallback: keep in-memory state
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    async function sha256Hex(message) {
+      const normalized = message.trim().toUpperCase().replace(/\s+/g, " ");
+      const msgBuffer = new TextEncoder().encode(normalized);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function buildGoogleFormUrl(mission) {
+      const prefillText = encodeURIComponent(`Quest ${mission.num} (${mission.id}) // ${mission.codename}`);
+      return `${GOOGLE_FORM_BASE_URL}${prefillText}`;
+    }
+
+    /**
+     * ============================================================================
+     * UNLOCK ENGINE
+     * ============================================================================
+     */
+    async function attemptUnlock(rawKey, targetMissionId = null, feedbackEl = null) {
+      const cleaned = rawKey.trim().toUpperCase();
+      if (!cleaned) {
+        showFeedback(feedbackEl, "Please enter a passkey first.", "error");
+        return;
+      }
+
+      const digest = await sha256Hex(cleaned);
+
+      let matchedMission = null;
+      if (targetMissionId) {
+        const m = MISSIONS.find(item => item.id === targetMissionId);
+        if (m && m.keyHashes.includes(digest)) matchedMission = m;
+      } else {
+        matchedMission = MISSIONS.find(item => !item.defaultUnlocked && item.keyHashes.includes(digest));
+      }
+
+      if (!matchedMission) {
+        const anyMatch = MISSIONS.find(item => item.keyHashes.includes(digest));
+        if (anyMatch && targetMissionId && anyMatch.id !== targetMissionId) {
+          showFeedback(feedbackEl, `Valid passkey, but it belongs to ${anyMatch.id} (${anyMatch.codename}). Unlocking ${anyMatch.id}...`, "success");
+          unlockMissionById(anyMatch.id);
+          return;
+        }
+        showFeedback(feedbackEl, "Invalid passkey. Double-check your clue note and try again.", "error");
+        return;
+      }
+
+      if (state.unlockedIds.includes(matchedMission.id)) {
+        showFeedback(feedbackEl, `${matchedMission.id} (${matchedMission.codename}) is already unlocked.`, "info");
+        scrollToMission(matchedMission.id);
+        return;
+      }
+
+      unlockMissionById(matchedMission.id);
+      showFeedback(feedbackEl, `Passkey accepted! Unlocked ${matchedMission.id}: ${matchedMission.codename}.`, "success");
+    }
+
+    function unlockMissionById(missionId) {
+      if (!state.unlockedIds.includes(missionId)) {
+        state.unlockedIds.push(missionId);
+        saveState();
+      }
+      renderApp();
+      setTimeout(() => scrollToMission(missionId), 120);
+      showToast(`Quest ${missionId} Unlocked!`);
+    }
+
+    function scrollToMission(missionId) {
+      const el = document.getElementById(`card-${missionId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function toggleMissionCompleted(missionId) {
+      if (state.completedIds.includes(missionId)) {
+        state.completedIds = state.completedIds.filter(id => id !== missionId);
+      } else {
+        state.completedIds.push(missionId);
+        showToast(`${missionId} logged as completed!`);
+      }
+      saveState();
+      renderApp();
+    }
+
+    function selectRecipeOption(opt) {
+      state.selectedRecipe = opt;
+      saveState();
+      renderApp();
+    }
+
+    function setPhaseFilter(phaseId) {
+      state.activePhase = phaseId;
+      document.querySelectorAll(".phase-filter-btn").forEach(btn => {
+        const isMatch = btn.getAttribute("data-filter") === phaseId;
+        btn.className = isMatch
+          ? "phase-filter-btn active-filter font-mono text-xs px-3 py-1.5 rounded-lg border border-[#d4af37] bg-[#d4af37]/15 text-[#d4af37] cursor-pointer transition"
+          : "phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border border-[#256a4b] bg-[#0b1712] text-[#93b8a6] hover:border-[#d4af37]/60 cursor-pointer transition";
+      });
+      renderApp();
+    }
+
+    /**
+     * ============================================================================
+     * RENDERING ENGINE
+     * ============================================================================
+     */
+    function renderApp() {
+      const unlockedCount = state.unlockedIds.length;
+      const pct = Math.round((unlockedCount / MISSIONS.length) * 100);
+      document.getElementById("unlocked-count").textContent = unlockedCount;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+
+      const container = document.getElementById("missions-container");
+      container.innerHTML = "";
+
+      const visiblePhases = state.activePhase === "ALL"
+        ? PHASES
+        : PHASES.filter(p => p.id === state.activePhase);
+
+      visiblePhases.forEach(phase => {
+        const phaseMissions = MISSIONS.filter(m => m.phase === phase.id);
+        const phaseSection = document.createElement("section");
+        phaseSection.className = "space-y-4";
+
+        phaseSection.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#256a4b]/70 pb-2 gap-1">
+            <div>
+              <h2 class="font-mono text-xs sm:text-sm font-bold tracking-widest text-[#d4af37]">
+                ${phase.label}
+              </h2>
+              <p class="font-mono text-[11px] text-[#93b8a6]">${phase.scheduleNote}</p>
+            </div>
+            <span class="font-mono text-[11px] text-[#93b8a6]">
+              ${phaseMissions.filter(m => state.unlockedIds.includes(m.id)).length} / ${phaseMissions.length} UNLOCKED
+            </span>
+          </div>
+        `;
+
+        const cardsWrapper = document.createElement("div");
+        cardsWrapper.className = "space-y-4";
+
+        phaseMissions.forEach(mission => {
+          const isUnlocked = state.unlockedIds.includes(mission.id);
+          const isCompleted = state.completedIds.includes(mission.id);
+          cardsWrapper.appendChild(createMissionCard(mission, isUnlocked, isCompleted));
+        });
+
+        phaseSection.appendChild(cardsWrapper);
+        container.appendChild(phaseSection);
+      });
+    }
+
+    function createMissionCard(mission, isUnlocked, isCompleted) {
+      const card = document.createElement("article");
+      card.id = `card-${mission.id}`;
+
+      if (!isUnlocked) {
+        // LOCKED QUEST CARD: Displays Quest #, Date Window, and Quest Title ONLY; details stay sealed
+        card.className = "bg-[#0e1d16] border border-[#256a4b]/60 rounded-2xl p-5 shadow-md transition-all";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#12241c] text-[#93b8a6] border border-[#256a4b]/70">
+                QUEST ${mission.num} // ${mission.id}
+              </span>
+              <span class="font-mono text-[11px] text-[#93b8a6]">
+                ${mission.dateWindow}
+              </span>
+            </div>
+            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#0b1712] text-[#93b8a6] border border-[#256a4b]/50 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              SEALED BRIEFING
+            </span>
+          </div>
+
+          <h3 class="font-mono text-base sm:text-lg font-bold text-[#eef5f0] mb-1">
+            ${mission.codename}
+          </h3>
+          <p class="text-xs text-[#93b8a6] mb-4">
+            Location, details, and instructions remain sealed until you enter the passkey for this chapter.
+          </p>
+
+          <form onsubmit="handleCardUnlock(event, '${mission.id}')" class="flex flex-col sm:flex-row gap-2">
+            <input 
+              type="text" 
+              id="input-${mission.id}"
+              placeholder="ENTER PASSKEY FOR ${mission.id}..." 
+              autocomplete="off"
+              class="flex-1 bg-[#12241c] border border-[#256a4b] focus:border-[#d4af37] focus:outline-none rounded-xl px-3.5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#eef5f0] placeholder-[#93b8a6]/40"
+            />
+            <button 
+              type="submit"
+              class="bg-[#183026] hover:bg-[#256a4b] text-[#d4af37] border border-[#256a4b] font-mono font-semibold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              Decrypt
+            </button>
+          </form>
+          <div id="feedback-${mission.id}" class="hidden mt-2 font-mono text-xs px-3 py-1.5 rounded-lg"></div>
+        `;
+        return card;
+      }
+
+      // UNLOCKED QUEST CARD
+      card.className = `bg-[#12241c] border ${isCompleted ? 'border-[#d4af37]/80' : 'border-[#256a4b]'} rounded-2xl p-5 sm:p-6 shadow-xl transition-all`;
+
+      const recipeSectionHtml = mission.hasRecipeSelector ? `
+        <div class="mt-4 bg-[#0b1712] border border-[#256a4b] rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-[#d4af37]">
+              SELECT CULINARY PATH (Q2.2)
+            </span>
+            <span class="font-mono text-[11px] text-[#93b8a6]">ALMOND CATALYST</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+            <button type="button" onclick="selectRecipeOption('A')" class="text-left p-3 rounded-xl border font-mono text-xs transition cursor-pointer ${state.selectedRecipe === 'A' ? 'border-[#d4af37] bg-[#d4af37]/15 text-[#eef5f0]' : 'border-[#256a4b]/60 bg-[#12241c] text-[#93b8a6]'}">
+              <div class="font-bold text-[#d4af37]">OPTION A // MUGHAL SPICE</div>
+              <div class="mt-0.5">Spicy Chicken Badam Pasanda</div>
+            </button>
+            <button type="button" onclick="selectRecipeOption('B')" class="text-left p-3 rounded-xl border font-mono text-xs transition cursor-pointer ${state.selectedRecipe === 'B' ? 'border-[#d4af37] bg-[#d4af37]/15 text-[#eef5f0]' : 'border-[#256a4b]/60 bg-[#12241c] text-[#93b8a6]'}">
+              <div class="font-bold text-[#d4af37]">OPTION B // OAXACAN HEAT</div>
+              <div class="mt-0.5">Mexican Mole Almendrado</div>
+            </button>
+          </div>
+          <div class="text-xs text-[#eef5f0]/90 bg-[#12241c] border border-[#256a4b]/50 rounded-lg p-3 leading-relaxed">
+            ${state.selectedRecipe === 'A'
+              ? `<strong class="text-[#d4af37]">Badam Pasanda Brief:</strong> Blanched toasted almonds ground into a velvety paste with Kashmiri chili, green cardamom, ginger-garlic, yogurt, and a pinch of saffron—rich, aromatic, and warming.`
+              : `<strong class="text-[#d4af37]">Mole Almendrado Brief:</strong> Toasted almonds, sesame seeds, charred tomatoes, dried guajillo & ancho chilies, warm cinnamon, and a square of dark Mexican chocolate simmered into a smoky spiced sauce.`
+            }
+          </div>
+        </div>
+      ` : "";
+
+      const companionPassHtml = mission.hasCompanionPass ? `
+        <div class="mt-4 bg-gradient-to-r from-[#183026] to-[#12241c] border border-dashed border-[#d4af37]/80 rounded-xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-mono text-xs font-bold tracking-wider text-[#d4af37] uppercase">
+              &#9733; ${mission.companionPassTitle}
+            </span>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#d4af37]/20 text-[#d4af37]">
+              SHAREABLE PASS
+            </span>
+          </div>
+          <p class="text-xs text-[#eef5f0]/85 leading-relaxed">
+            ${mission.companionPassText}
+          </p>
+        </div>
+      ` : "";
+
+      const checklistHtml = mission.checklist.map((step, idx) => `
+        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-[#eef5f0]/90">
+          <span class="font-mono text-[#d4af37] font-bold mt-0.5">0${idx + 1}.</span>
+          <span>${step}</span>
+        </li>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#256a4b]/50 pb-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#d4af37] text-[#0b1712]">
+              QUEST ${mission.num} // ${mission.id}
+            </span>
+            <span class="font-mono text-xs text-[#93b8a6]">
+              ${mission.dateWindow}
+            </span>
+          </div>
+          <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-lg ${isCompleted ? 'bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]' : 'bg-[#256a4b]/30 text-[#93b8a6] border border-[#256a4b]'}">
+            ${isCompleted ? '&#10003; VERIFIED' : 'ACTIVE BRIEFING'}
+          </span>
+        </div>
+
+        <h3 class="font-mono text-lg sm:text-xl font-bold text-[#eef5f0] mb-2">
+          ${mission.codename}
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4 font-mono text-xs">
+          <div class="bg-[#0b1712] border border-[#256a4b]/60 rounded-xl px-3 py-2">
+            <span class="text-[#93b8a6] block text-[10px] uppercase">Mode & Timing</span>
+            <span class="text-[#eef5f0]">${mission.mode}</span>
+          </div>
+          <div class="bg-[#0b1712] border border-[#256a4b]/60 rounded-xl px-3 py-2">
+            <span class="text-[#93b8a6] block text-[10px] uppercase">Location / Sector</span>
+            <span class="text-[#d4af37]">${mission.location}</span>
+          </div>
+        </div>
+
+        <div class="text-sm text-[#eef5f0]/90 leading-relaxed mb-4 space-y-1">
+          ${mission.briefing}
+        </div>
+
+        ${recipeSectionHtml}
+        ${companionPassHtml}
+
+        <div class="mt-4 bg-[#0b1712]/80 border border-[#256a4b]/50 rounded-xl p-4">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#93b8a6] mb-2.5">
+            Quest Objectives
+          </div>
+          <ul class="space-y-2">
+            ${checklistHtml}
+          </ul>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-[#256a4b]/50 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <a 
+            href="${buildGoogleFormUrl(mission)}" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-[#d4af37] hover:bg-[#e2c04d] text-[#0b1712] font-mono font-bold text-xs uppercase tracking-wider px-4 py-3 rounded-xl transition shadow-md text-center"
+          >
+            <span>Submit Field Verification</span>
+            <span>&#8599;</span>
+          </a>
+
+          <button 
+            type="button"
+            onclick="toggleMissionCompleted('${mission.id}')"
+            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border font-mono text-xs uppercase tracking-wider transition cursor-pointer ${isCompleted ? 'border-[#d4af37] bg-[#d4af37]/15 text-[#d4af37]' : 'border-[#256a4b] bg-[#0b1712] text-[#93b8a6] hover:border-[#d4af37]/60'}"
+          >
+            <span>${isCompleted ? '&#10003; Marked Complete' : 'Mark Quest Complete'}</span>
+          </button>
+        </div>
+      `;
+
+      return card;
+    }
+
+    /**
+     * ============================================================================
+     * EVENT HANDLERS & UI FEEDBACK
+     * ============================================================================
+     */
+    document.getElementById("global-unlock-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("global-key-input");
+      const feedback = document.getElementById("global-feedback");
+      await attemptUnlock(input.value, null, feedback);
+      input.value = "";
+    });
+
+    async function handleCardUnlock(event, missionId) {
+      event.preventDefault();
+      const input = document.getElementById(`input-${missionId}`);
+      const feedback = document.getElementById(`feedback-${missionId}`);
+      await attemptUnlock(input.value, missionId, feedback);
+      input.value = "";
+    }
+
+    function showFeedback(el, msg, type) {
+      if (!el) return;
+      el.classList.remove("hidden", "bg-red-950/80", "text-red-300", "border-red-700", "bg-[#256a4b]/30", "text-[#d4af37]", "border-[#d4af37]", "bg-[#12241c]", "text-[#93b8a6]");
+      el.classList.add("border");
+      if (type === "error") {
+        el.classList.add("bg-red-950/80", "text-red-300", "border-red-700");
+      } else if (type === "success") {
+        el.classList.add("bg-[#256a4b]/30", "text-[#d4af37]", "border-[#d4af37]");
+      } else {
+        el.classList.add("bg-[#12241c]", "text-[#93b8a6]", "border-[#256a4b]");
+      }
+      el.textContent = msg;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-message").textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4000);
+    }
+
+    function hideToast() {
+      document.getElementById("toast-banner").classList.add("hidden");
+    }
+
+    function togglePreviewKeysModal() {
+      const modal = document.getElementById("preview-keys-modal");
+      modal.classList.toggle("hidden");
+      if (!modal.classList.contains("hidden")) {
+        const listEl = document.getElementById("preview-keys-list");
+        listEl.innerHTML = MISSIONS.map(m => `
+          <div class="flex items-center justify-between bg-[#0b1712] border border-[#256a4b]/60 rounded-lg px-3 py-2">
+            <div>
+              <span class="text-[#d4af37] font-bold">${m.id}</span>
+              <span class="text-[#eef5f0] ml-1.5">${m.codename}</span>
+            </div>
+            <code class="text-[#93b8a6] bg-[#12241c] px-2 py-0.5 rounded border border-[#256a4b]/50">${m.demoKey}</code>
+          </div>
+        `).join("");
+      }
+    }
+
+    function unlockAllForPreview() {
+      state.unlockedIds = MISSIONS.map(m => m.id);
+      saveState();
+      togglePreviewKeysModal();
+      renderApp();
+      showToast("All 10 quests unlocked for organizer preview.");
+    }
+
+    function toggleSetupModal() {
+      document.getElementById("setup-guide-modal").classList.toggle("hidden");
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-confirm-modal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-confirm-modal").classList.add("hidden");
+    }
+
+    function executeTerminalReset() {
+      state = {
+        unlockedIds: [],
+        completedIds: [],
+        selectedRecipe: "A",
+        activePhase: "ALL"
+      };
+      saveState();
+      closeResetModal();
+      setPhaseFilter("ALL");
+      showToast("Portal reset to initial sealed state (0 / 10 unlocked).");
+    }
+
+    // Boot portal safely
+    safeLoadState();
+    renderApp();
+  </script>
+</body>
+</html>
