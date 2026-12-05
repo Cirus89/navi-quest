@@ -377,19 +377,19 @@
         demoKey: "ALMOND",
         keySig: computeKeySig("ALMOND"),
         unlockHint: "Recovered from the shared signature flavor in Quest 1.",
-        conditionBanner: "SCREENING & RIDDLE PROTOCOL: Watch Episode 1 of BBC's 'The Secret Genius of Plants' and solve the botanical riddle to reveal your next passkey.",
+        conditionBanner: "SCREENING & RIDDLE PROTOCOL: Access Episode 1 of BBC's 'The Secret Genius of Plants' via the screening folder link below and solve the botanical riddle to unlock Quest 3.",
         briefing: `
           <p><strong>Location:</strong> Home or any cozy spot.</p>
-          <p class="mt-2"><strong>Quest tasks:</strong> Screen Episode 1 of BBC's <em>The Secret Genius of Plants</em> and observe how flora perceive and respond to the world around them. Solve this riddle to unlock Quest 3:</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Settle in for Episode 1 of BBC's <em>The Secret Genius of Plants</em> (<a href="https://drive.google.com/drive/folders/1xb0eK6pb754JSOpNcjcGtISFrGOjsgI3?usp=sharing" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);" class="underline font-semibold">open screening folder here</a>) and uncover the hidden ways plants perceive their environment. Solve this riddle to unlock Quest 3:</p>
           <div style="background-color: var(--bg-inset); border-color: var(--accent-secondary);" class="mt-3 p-3.5 rounded-xl border-l-4 font-serif italic text-sm">
-            "I have no ears, yet I flinch at the crunch of a hungry caterpillar; I have no eyes, yet I lean toward the morning sun; I have no nose, yet I smell distress on the wind and turn my roots toward the sound of hidden water. Name the silent faculty I share with you—and the single-word title of Episode 1."
+            "Without eyes I measure the light; without ears I hear the vibration of a chewing leaf; without a tongue I taste the soil; without skin I feel a gentle touch; without a nose I read warnings on the breeze. Name the six-letter gift I share with animals and humans alike."
           </div>
-          <p class="mt-3"><strong>Quest completion criteria:</strong> Submit your observation/reflection and riddle answer via Google Forms to reveal your next passkey.</p>
+          <p class="mt-3"><strong>Quest completion criteria:</strong> Share your reflection and riddle answer via Google Forms, then enter the passkey into the console.</p>
         `,
         checklist: [
-          "Watch Episode 1 of BBC's 'The Secret Genius of Plants'",
-          "Identify the single-word title & answer to the botanical riddle",
-          "Submit your reflection via Google Forms and enter the passkey into the console"
+          "Open the screening folder and watch Episode 1 of BBC's 'The Secret Genius of Plants'",
+          "Solve the riddle to identify the six-letter gift plants share with animals and humans",
+          "Share your reflection via Google Forms and enter the passkey into the console"
         ],
         hasRecipeToggle: false,
         hasHoundVoucherCard: false
@@ -1182,12 +1182,15 @@
       return rows;
     }
 
-    function escapeHtmlSafe(str) {
-      return String(str || "")
+    function escapeHtmlWithLinks(str) {
+      const escaped = String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+      return escaped.replace(/(https?:\/\/[^\s<)]+)/g, function(url) {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);" class="underline font-semibold break-all">${url}</a>`;
+      });
     }
 
     async function syncMissionsFromGoogleSheet() {
@@ -1258,10 +1261,10 @@
                 .split(/\n+/)
                 .map(p => p.trim())
                 .filter(Boolean)
-                .map((p, i) => `<p class="${i > 0 ? 'mt-2' : ''}">${escapeHtmlSafe(p)}</p>`)
+                .map((p, i) => `<p class="${i > 0 ? 'mt-2' : ''}">${escapeHtmlWithLinks(p)}</p>`)
                 .join("");
               target.briefing = `
-                <p><strong>Location:</strong> ${escapeHtmlSafe(target.location)}.</p>
+                <p><strong>Location:</strong> ${escapeHtmlWithLinks(target.location)}.</p>
                 ${paragraphs}
               `;
               updatedAny = true;
