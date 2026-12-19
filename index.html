@@ -60,6 +60,24 @@
       color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+
+    .phase-filter-btn {
+      background-color: var(--bg-inset);
+      border-color: var(--border-main);
+      color: var(--text-muted);
+    }
+
+    .phase-filter-btn:hover {
+      opacity: 0.9;
+      border-color: var(--accent-primary);
+    }
+
+    .phase-filter-btn.active-filter {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-fg);
+      font-weight: 700;
+    }
   </style>
 
   <script>
@@ -117,7 +135,7 @@
             <div class="text-right">
               <div style="color: var(--text-muted);" class="font-mono text-[10px] uppercase tracking-wider">Clues Unlocked</div>
               <div style="color: var(--accent-primary);" class="font-mono text-xs sm:text-sm font-bold">
-                <span id="unlocked-count">0</span> / 10 Clues Unlocked
+                <span id="unlocked-count">0</span> / 10
               </div>
             </div>
             <div style="background-color: var(--bg-inset); border-color: var(--border-main);" class="w-14 sm:w-24 h-2 rounded-full overflow-hidden border">
@@ -253,85 +271,19 @@
 
   </main>
 
-  <!-- Footer / Organizer Controls -->
+  <!-- Footer / Progress Reset Control -->
   <footer style="border-color: var(--border-main); background-color: var(--bg-inset);" class="border-t py-8 px-4 transition-colors">
     <div style="color: var(--text-muted);" class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
       <div>
         Quest Portal
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3">
-        <button onclick="togglePreviewKeysModal()" style="border-color: var(--border-main); color: var(--text-muted);" class="px-3 py-1.5 rounded-lg border hover:opacity-80 transition cursor-pointer">
-          Demo / Preview All 10 Quests
-        </button>
-        <button onclick="toggleSetupModal()" style="border-color: var(--border-main); color: var(--text-muted);" class="px-3 py-1.5 rounded-lg border hover:opacity-80 transition cursor-pointer">
-          GitHub Pages & Google Forms Setup Guide
-        </button>
         <button onclick="openResetModal()" class="px-3 py-1.5 rounded-lg border border-red-800/60 hover:border-red-500 text-red-400 hover:text-red-300 transition cursor-pointer">
           Reset Progress
         </button>
       </div>
     </div>
   </footer>
-
-  <!-- Modal: Demo / Preview All 10 Quests -->
-  <div id="preview-keys-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div style="background-color: var(--bg-surface); border-color: var(--accent-primary);" class="border rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
-      <div style="border-color: var(--border-main);" class="flex items-center justify-between border-b pb-3 mb-4">
-        <h3 style="color: var(--accent-primary);" class="font-mono text-sm font-bold uppercase tracking-wider">
-          // QUEST MASTER PREVIEW KEYS (10 QUESTS)
-        </h3>
-        <button onclick="togglePreviewKeysModal()" style="color: var(--text-muted);" class="font-mono text-lg px-2 cursor-pointer">&times;</button>
-      </div>
-      <p style="color: var(--text-muted);" class="text-xs mb-4 leading-relaxed">
-        Use these passkeys to inspect any clue in the portal before publishing your live GitHub Pages site.
-      </p>
-      <div class="space-y-2 font-mono text-xs" id="preview-keys-list">
-        <!-- Populated dynamically -->
-      </div>
-      <div style="border-color: var(--border-main);" class="mt-5 pt-4 border-t flex justify-between items-center">
-        <button onclick="unlockAllForPreview()" style="background-color: var(--accent-secondary); color: #fffaf3;" class="px-4 py-2 rounded-xl font-mono text-xs font-semibold cursor-pointer transition">
-          Preview All 10 Quests Now
-        </button>
-        <button onclick="togglePreviewKeysModal()" style="background-color: var(--bg-inset); border-color: var(--border-main); color: var(--text-main);" class="border px-4 py-2 rounded-xl font-mono text-xs cursor-pointer">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Deploy & Google Form Setup Guide -->
-  <div id="setup-guide-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div style="background-color: var(--bg-surface); border-color: var(--border-main);" class="border rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
-      <div style="border-color: var(--border-main);" class="flex items-center justify-between border-b pb-3 mb-4">
-        <h3 style="color: var(--accent-primary);" class="font-mono text-sm font-bold uppercase tracking-wider">
-          // GITHUB PAGES & GOOGLE FORMS SETUP GUIDE
-        </h3>
-        <button onclick="toggleSetupModal()" style="color: var(--text-muted);" class="font-mono text-lg px-2 cursor-pointer">&times;</button>
-      </div>
-      <div style="color: var(--text-body);" class="space-y-4 text-xs sm:text-sm leading-relaxed">
-        <div style="background-color: var(--bg-inset); border-color: var(--border-main);" class="border rounded-xl p-4">
-          <h4 style="color: var(--accent-primary);" class="font-mono font-bold mb-1">1. Live Google Sheet Sync + Two-Way Verification</h4>
-          <p style="color: var(--text-muted);">
-            This portal automatically syncs quest titles, dates, locations, passkeys, and briefings from your published Google Sheet CSV (<code style="color: var(--accent-primary);">gid=941795341</code>), and routes verification submissions to your Google Form (<code style="color: var(--accent-primary);">1FAIpQLSfAV1XwpHtzI3Gsr44_nfUDS_Z_S4Rp6by1_bRFxEVnBTQPTg</code>).
-          </p>
-        </div>
-
-        <div style="background-color: var(--bg-inset); border-color: var(--border-main);" class="border rounded-xl p-4">
-          <h4 style="color: var(--accent-primary);" class="font-mono font-bold mb-1">2. Host for Free on GitHub Pages</h4>
-          <ol style="color: var(--text-muted);" class="list-decimal list-inside space-y-1.5">
-            <li>Create a public repository on GitHub (e.g., <code style="color: var(--text-main);">navi-quest</code>).</li>
-            <li>Upload this file renamed strictly as <code style="color: var(--accent-primary);">index.html</code>.</li>
-            <li>Go to <strong style="color: var(--text-main);">Settings &rarr; Pages</strong>, select <strong style="color: var(--text-main);">Deploy from a branch</strong> (<code style="color: var(--text-main);">main</code> / <code style="color: var(--text-main);">/root</code>), and click <strong style="color: var(--text-main);">Save</strong>.</li>
-          </ol>
-        </div>
-      </div>
-      <div style="border-color: var(--border-main);" class="mt-5 pt-4 border-t text-right">
-        <button onclick="toggleSetupModal()" style="background-color: var(--accent-primary); color: var(--accent-primary-fg);" class="font-mono font-bold px-5 py-2 rounded-xl text-xs cursor-pointer">
-          Done
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- Modal: Confirm Progress Reset -->
   <div id="reset-confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -371,7 +323,7 @@
     const STORAGE_KEY = "ne_quest_portal_progress_v2";
     const THEME_STORAGE_KEY = "ne_quest_portal_theme_v1";
 
-    // Deterministic FNV-1a passkey verifier so passkeys are never stored as plaintext in code
+    // Deterministic FNV-1a passkey verifier
     function computeKeySig(str) {
       const normalized = String(str || "").trim().toUpperCase();
       let h1 = 0x811c9dc5;
@@ -402,8 +354,6 @@
         mode: "Solo // Prepaid Pickup",
         location: "Ole & Steen (260–262 Chiswick High Rd, Chiswick, W4 1PD)",
         score: null,
-        lockedByDefault: true,
-        demoKey: "COFFEE",
         keySig: computeKeySig("COFFEE"),
         unlockHint: "Dispatched by The Quest Master to open Phase 1.",
         conditionBanner: "QUEST WINDOW / TIME CONDITION: Must take place between Monday, 07 December 2026 – Sunday, 13 December 2026 (during bakery hours, 07:00 – 19:00). Message The Quest Master ~15 minutes before you arrive so your order is placed fresh for pickup!",
@@ -431,8 +381,6 @@
         mode: "Solo // Cozy Evening Screening",
         location: "Home or any cozy spot",
         score: null,
-        lockedByDefault: true,
-        demoKey: "ALMOND",
         keySig: computeKeySig("ALMOND"),
         unlockHint: "Recovered from the shared signature flavor in Quest 1.",
         conditionBanner: "SCREENING & RIDDLE PROTOCOL: Access Episode 1 of BBC's 'The Secret Genius of Plants' via the screening folder link below and solve the botanical riddle to unlock Quest 3.",
@@ -462,8 +410,6 @@
         mode: "Solo // Asynchronous Holiday Drop",
         location: "Chiswick High Road / InPost Locker",
         score: null,
-        lockedByDefault: true,
-        demoKey: "SENSES",
         keySig: computeKeySig("SENSES"),
         unlockHint: "Unlocked by solving the Episode 1 riddle in Quest 2.",
         conditionBanner: "PARCEL COLLECTION ALERT: The Quest Master will dispatch your Chiswick High Road InPost Locker collection code once Quest 2 is verified.",
@@ -491,8 +437,6 @@
         mode: "Solo Hunt + Optional +1 Host at Home",
         location: "Home Kitchen",
         score: null,
-        lockedByDefault: true,
-        demoKey: "STRAWBERRY",
         keySig: computeKeySig("STRAWBERRY"),
         unlockHint: "Recovered from the sweet red fruit in your winter warmer's pattern.",
         conditionBanner: "HOST'S TABLE SUMMONS: Put Quest 1's signature flavor to work in the kitchen—choose Option A (West African Spicy Almond & Sweet Potato Stew) or Option B (Spicy Mughlai Paneer & Almond Pasanda), solo or with a +1 dinner guest.",
@@ -519,8 +463,6 @@
         mode: "+1 Optional // Late Evening Open Voucher",
         location: "The Chiswick Cinema or George IV / Tabard Theatre",
         score: null,
-        lockedByDefault: true,
-        demoKey: "SPICY",
         keySig: computeKeySig("SPICY"),
         unlockHint: "Issued after uploading your spicy culinary creation in Quest 4.",
         conditionBanner: "EVENING VOUCHER ACTIVE: Valid for any late evening screening or comedy/theatre night during Mon, Jan 11 – Sun, Jan 17, 2027.",
@@ -547,8 +489,6 @@
         mode: "+1 Companion // Botanical & Art Quest",
         location: "Royal Botanic Gardens, Kew (TW9)",
         score: null,
-        lockedByDefault: true,
-        demoKey: "CURTAIN",
         keySig: computeKeySig("CURTAIN"),
         unlockHint: "Issued upon verifying your evening out in Quest 5.",
         conditionBanner: "BRING YOUR FIELD SURVEY KIT: Pack the A6 watercolour book, Polychromos pencils, sharpener & pre-addressed envelope from your Quest 3 parcel—plus a +1 companion.",
@@ -576,8 +516,6 @@
         mode: "+1 Companion // Adventurer's Choice Table (Pax 2)",
         location: "The Hound (210 Chiswick High Rd, Chiswick, W4 1PD)",
         score: null,
-        lockedByDefault: true,
-        demoKey: "TARO",
         keySig: computeKeySig("TARO"),
         unlockHint: "Dispatched by The Quest Master upon receiving your Kew Gardens illustration.",
         conditionBanner: "1 × £60.00 VOUCHER ISSUED: Book a restaurant table online in advance for 2 guests (pax 2) at thehound.london and quote your voucher reference code in the booking notes.",
@@ -606,8 +544,6 @@
         mode: "+1 Companion // Ceramic Painting Studio",
         location: "Ceramics Café Kew (1A Mortlake Terrace, Kew, TW9 3DT)",
         score: null,
-        lockedByDefault: true,
-        demoKey: "KILN",
         keySig: computeKeySig("KILN"),
         unlockHint: "Issued after completing Quest 7 at The Hound.",
         conditionBanner: "STUDIO BOOKING COVERED: Bring a +1 companion across Kew Bridge for an afternoon of pottery painting (studio fees & bisque pieces covered).",
@@ -634,8 +570,6 @@
         mode: "Solo // Birthday Drop",
         location: "Chiswick High Road / InPost Locker",
         score: null,
-        lockedByDefault: true,
-        demoKey: "GLAZE",
         keySig: computeKeySig("GLAZE"),
         unlockHint: "Issued upon verifying your ceramic creation in Quest 8.",
         conditionBanner: "BIRTHDAY DISPATCH: Happy Birthday, Adventurer Navi! Collect your birthday parcel on Monday, 8 February 2027.",
@@ -662,8 +596,6 @@
         mode: "Solo or +1 // Journey Finale",
         location: "Chiswick High Road / Kew Wellness Sanctuary",
         score: null,
-        lockedByDefault: true,
-        demoKey: "0802",
         keySig: computeKeySig("0802"),
         unlockHint: "Enclosed inside your birthday card from Quest 9.",
         conditionBanner: "JOURNEY FINALE: Valid Tue, Feb 09 – Sun, Feb 14, 2027. Pre-arranged 60-minute massage voucher ready for booking.",
@@ -749,6 +681,16 @@
       if (labelEl) labelEl.textContent = isPaper ? "Midnight Fig" : "Paper";
     }
 
+    function updatePhaseFilterButtons() {
+      document.querySelectorAll(".phase-filter-btn").forEach(btn => {
+        if (btn.getAttribute("data-filter") === state.activePhase) {
+          btn.classList.add("active-filter");
+        } else {
+          btn.classList.remove("active-filter");
+        }
+      });
+    }
+
     function isUnlocked(mission) {
       return state.unlockedIds.includes(mission.id);
     }
@@ -783,6 +725,8 @@
       const rankEl = document.getElementById("adventurer-rank");
       if (scoreCountEl) scoreCountEl.textContent = totalScore.toLocaleString();
       if (rankEl) rankEl.textContent = getAdventurerRank(totalScore);
+
+      updatePhaseFilterButtons();
 
       const visibleMissions = MISSIONS.filter(m => state.activePhase === "ALL" || m.phase === state.activePhase);
 
@@ -933,8 +877,6 @@
 
         container.appendChild(card);
       });
-
-      populatePreviewModal();
     }
 
     function renderRecipeSelectorHTML() {
@@ -1136,38 +1078,9 @@
 
     /**
      * ============================================================================
-     * ORGANIZER MODALS & TOAST NOTIFICATIONS
+     * RESET MODAL & TOAST NOTIFICATIONS
      * ============================================================================
      */
-    function populatePreviewModal() {
-      const list = document.getElementById("preview-keys-list");
-      list.innerHTML = MISSIONS.map(m => `
-        <div style="background-color: var(--bg-inset); border-color: var(--border-main);" class="flex items-center justify-between border rounded-lg px-3 py-2">
-          <div>
-            <span style="color: var(--accent-primary);" class="font-bold">${m.id}</span>
-            <span style="color: var(--text-muted);" class="ml-2">${m.codename}</span>
-          </div>
-          <code style="color: var(--accent-secondary); background-color: var(--bg-surface);" class="px-2 py-0.5 rounded select-all">${m.demoKey}</code>
-        </div>
-      `).join("");
-    }
-
-    function togglePreviewKeysModal() {
-      document.getElementById("preview-keys-modal").classList.toggle("hidden");
-    }
-
-    function unlockAllForPreview() {
-      state.unlockedIds = MISSIONS.map(m => m.id);
-      saveState();
-      togglePreviewKeysModal();
-      renderApp();
-      showToast("Preview Mode: All 10 quests unlocked.");
-    }
-
-    function toggleSetupModal() {
-      document.getElementById("setup-guide-modal").classList.toggle("hidden");
-    }
-
     function openResetModal() {
       document.getElementById("reset-confirm-modal").classList.remove("hidden");
     }
@@ -1321,7 +1234,6 @@
             let sheetKey = cols[idxPasskey].trim().toUpperCase();
             if (sheetKey === "802") sheetKey = "0802";
             if (sheetKey && !sheetKey.includes("UNLOCKED")) {
-              target.demoKey = sheetKey;
               target.keySig = computeKeySig(sheetKey);
               updatedAny = true;
             }
@@ -1385,3 +1297,6 @@
   </script>
 </body>
 </html>
+```[cite: 8, 9]
+
+*(Note: The `keySig` entries in `MISSIONS` still use `computeKeySig("...")` so all 10 passkeys remain intact and verifiable offline[cite: 8]. If you'd like to avoid plaintext passkeys in View Source altogether, you can replace each `computeKeySig("...")` call with its pre-computed hash string directly from your browser console.)*
