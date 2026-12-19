@@ -248,13 +248,13 @@
 
       <!-- Phase Filter Pills -->
       <div style="border-color: var(--border-subtle);" class="flex flex-wrap gap-2 mt-5 pt-4 border-t">
-        <button onclick="setPhaseFilter('ALL')" data-filter="ALL" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
+        <button onclick="setPhaseFilter('ALL')" data-filter="ALL" class="phase-filter-btn active-filter font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
           ALL 10 QUESTS
         </button>
         <button onclick="setPhaseFilter('P1')" data-filter="P1" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
           PHASE 1: FINAL STRETCH OF 2026
         </button>
-        <button onclick="setPhaseFilter('P2')" data-filter="P2" class="phase-filter-btn active-filter font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
+        <button onclick="setPhaseFilter('P2')" data-filter="P2" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
           PHASE 2: HOLIDAYS
         </button>
         <button onclick="setPhaseFilter('P3')" data-filter="P3" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
@@ -408,20 +408,21 @@
         codename: "Staying warm under the covers.",
         dateWindow: "Mon, Dec 21 – Sun, Dec 27, 2026",
         mode: "Solo // Asynchronous Holiday Drop",
-        location: "Chiswick High Road / TGJones InPost Locker",
+        location: "Chiswick High Road / InPost Locker",
         score: null,
         keySig: computeKeySig("SENSES"),
         unlockHint: "Unlocked by solving the Episode 1 riddle in Quest 2.",
         conditionBanner: "PARCEL COLLECTION ALERT: The Quest Master will dispatch your Chiswick High Road InPost Locker collection code once Quest 2 is verified.",
         briefing: `
-          <p><strong>Location:</strong> Chiswick High Road / TGJones InPost Locker.</p>
-          <p class="mt-2"><a href="https://maps.app.goo.gl/6GgCbwYecgAhrAuu5" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);" class="underline font-semibold break-all">https://maps.app.goo.gl/6GgCbwYecgAhrAuu5</a> Collect your parcel [Mon 21 - Tue 22 Dec] using the collection code dispatched by The Quest Master and retrieve the parcel inside. Scan the QR code contained within for details on how to complete this quest.</p>
+          <p><strong>Location:</strong> Chiswick High Road / InPost Locker.</p>
+          <p class="mt-2"><strong>Quest tasks:</strong> Collect your winter parcel using the locker code dispatched by The Quest Master and retrieve the microwaveable wheat warmer inside. Look closely at the classic West London botanical textile pattern woven onto it—and keep the Field Survey art kit &amp; pre-addressed return envelope tucked inside safe for Quest 6. The sweet red fruit being stolen by thrushes in the pattern is your passkey for Quest 4.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Take a snapshot of the object and upload it via Google Forms.</p>
         `,
         checklist: [
-          "Collect your parcel from the Chiswick High Road / TGJones InPost Locker (Mon 21 – Tue 22 Dec)",
-          "Scan the QR code contained inside for details on how to complete this quest",
-          "Store the remaining items safely for an upcoming quest",
-          "Upload your verification photo via Google Forms"
+          "Collect your winter parcel from the Chiswick High Road InPost Locker",
+          "Inspect the William Morris textile pattern on your wheat warmer to extract your next passkey",
+          "Store the enclosed A6 watercolour book, Polychromos pencils, sharpener & return envelope safely for Quest 6",
+          "Upload a snapshot of your warmer via Google Forms"
         ],
         hasRecipeToggle: false,
         hasHoundVoucherCard: false
@@ -498,66 +499,4 @@
         `,
         checklist: [
           "Bring a +1 companion and your Field Survey Kit (A6 book, Polychromos 12-tin, sharpener & return mailer) to Kew Gardens",
-          "Photograph a living Fragaria (strawberry) specimen matching your winter warmer",
-          "Sketch the giant heart-shaped 'elephant ear' pond plant inside the Temperate House",
-          "Post the finished sketch in your pre-addressed envelope via Chiswick Post Office International Tracked"
-        ],
-        hasRecipeToggle: false,
-        hasHoundVoucherCard: false
-      },
-      {
-        id: "Q3.2",
-        num: "07",
-        phase: "P3",
-        phaseLabel: "PHASE 3 // BACK TO BUSY WEEKS",
-        codename: "First Round at The Hound on me",
-        dateWindow: "Mon, Jan 25 – Sun, Jan 31, 2027",
-        mode: "+1 Companion // Adventurer's Choice Table (Pax 2)",
-        location: "The Hound (210 Chiswick High Rd, Chiswick, W4 1PD)",
-        score: null,
-        keySig: computeKeySig("TARO"),
-        unlockHint: "Dispatched by The Quest Master upon receiving your Kew Gardens illustration.",
-        conditionBanner: "1 × £60.00 VOUCHER ISSUED: Book a restaurant table online in advance for 2 guests (pax 2) at thehound.london and quote your voucher reference code in the booking notes.",
-        briefing: `
-          <p><strong>Location:</strong> The Hound (210 Chiswick High Rd, Chiswick, W4 1PD).</p>
-          <p class="mt-2"><strong>Quest tasks:</strong> Consider the first round at The Hound on me! This chapter belongs entirely to you and a +1 companion of your choice. The Quest Master has issued a <strong>£60.00 digital voucher</strong> for <strong>The Hound</strong>—Chiswick's restored Victorian police station turned cozy dining room and cocktail bar. You and your +1 decide how to spend the evening: put the £60.00 toward a round of botanical gins, whiskeys, and bar snacks, or use it as a contribution toward a full sit-down meal.</p>
-          <p class="mt-2"><strong>Booking &amp; Voucher Protocol:</strong> To redeem the voucher smoothly, you must <strong>book a restaurant table online in advance for 2 guests (pax 2)</strong> via The Hound's website and <strong>quote your voucher's unique reference code</strong> in your reservation notes. Have the original digital voucher ready on your phone at the table (no photocopies; valid toward restaurant table bills).</p>
-          <p class="mt-2"><strong>Quest completion criteria:</strong> Upload a snapshot from your table at The Hound via Google Forms to reveal your next passkey.</p>
-        `,
-        checklist: [
-          "Coordinate with your +1 companion and book a restaurant table online in advance for 2 guests (pax 2) at thehound.london",
-          "Quote your £60.00 voucher reference code in the online booking notes (off-peak afternoon slots require no card hold)",
-          "Enjoy botanical gins, whiskeys, snacks, or a meal—and show your original digital voucher on your phone at the table",
-          "Upload a snapshot from your evening at The Hound via Google Forms to reveal your next passkey"
-        ],
-        hasRecipeToggle: false,
-        hasHoundVoucherCard: true
-      },
-      {
-        id: "Q3.3",
-        num: "08",
-        phase: "P3",
-        phaseLabel: "PHASE 3 // BACK TO BUSY WEEKS",
-        codename: "Glaze & Kiln Session",
-        dateWindow: "Weekend of Feb 6 – 7, 2027 (Afternoon)",
-        mode: "+1 Companion // Ceramic Painting Studio",
-        location: "Ceramics Café Kew (1A Mortlake Terrace, Kew, TW9 3DT)",
-        score: null,
-        keySig: computeKeySig("KILN"),
-        unlockHint: "Issued after completing Quest 7 at The Hound.",
-        conditionBanner: "STUDIO BOOKING COVERED: Bring a +1 companion across Kew Bridge for an afternoon of pottery painting (studio fees & bisque pieces covered).",
-        briefing: `
-          <p><strong>Location:</strong> Ceramics Café Kew (1A Mortlake Terrace, Kew, TW9 3DT).</p>
-          <p class="mt-2"><strong>Quest tasks:</strong> You will need a companion for this quest. Head across Kew Bridge for a relaxed afternoon of ceramic painting—choose a bisque piece (mug, bowl, or tile) and paint your own design (studio fees &amp; pottery covered), then leave it to be glazed and kiln-fired.</p>
-          <p class="mt-2"><strong>Quest completion criteria:</strong> Upload a photo of your painted creation before firing via Google Forms to reveal your next passkey.</p>
-        `,
-        checklist: [
-          "Bring a +1 companion to Ceramics Café Kew (1A Mortlake Terrace, Kew, TW9 3DT)",
-          "Paint your chosen ceramic piece (studio fees & pottery covered)",
-          "Upload a photo of your painted piece via Google Forms to unlock your birthday quest"
-        ],
-        hasRecipeToggle: false,
-        hasHoundVoucherCard: false
-      },
-      {
-        id:
+          "Photograph a living Fragaria (strawberry) specimen matching
