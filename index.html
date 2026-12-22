@@ -60,6 +60,24 @@
       color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
+
+    .phase-filter-btn {
+      background-color: var(--bg-inset);
+      border-color: var(--border-main);
+      color: var(--text-muted);
+    }
+
+    .phase-filter-btn:hover {
+      opacity: 0.9;
+      border-color: var(--accent-primary);
+    }
+
+    .phase-filter-btn.active-filter {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-fg);
+      font-weight: 700;
+    }
   </style>
 
   <script>
@@ -230,13 +248,13 @@
 
       <!-- Phase Filter Pills -->
       <div style="border-color: var(--border-subtle);" class="flex flex-wrap gap-2 mt-5 pt-4 border-t">
-        <button onclick="setPhaseFilter('ALL')" data-filter="ALL" class="phase-filter-btn active-filter font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
+        <button onclick="setPhaseFilter('ALL')" data-filter="ALL" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
           ALL 10 QUESTS
         </button>
         <button onclick="setPhaseFilter('P1')" data-filter="P1" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
           PHASE 1: FINAL STRETCH OF 2026
         </button>
-        <button onclick="setPhaseFilter('P2')" data-filter="P2" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
+        <button onclick="setPhaseFilter('P2')" data-filter="P2" class="phase-filter-btn active-filter font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
           PHASE 2: HOLIDAYS
         </button>
         <button onclick="setPhaseFilter('P3')" data-filter="P3" class="phase-filter-btn font-mono text-xs px-3 py-1.5 rounded-lg border cursor-pointer transition">
@@ -464,13 +482,13 @@
         briefing: `
           <p><strong>Location:</strong> Chiswick High Road / InPost Locker.</p>
           <p class="mt-2"><strong>Quest tasks:</strong> Collect your winter parcel using the locker code dispatched by The Quest Master and retrieve the microwaveable wheat warmer inside. Look closely at the classic West London botanical textile pattern woven onto it—and keep the Field Survey art kit &amp; pre-addressed return envelope tucked inside safe for Quest 6. The sweet red fruit being stolen by thrushes in the pattern is your passkey for Quest 4.</p>
-          <p class="mt-2"><strong>Quest completion criteria:</strong> Take a snapshot of the object and upload it via Google Forms.</p>
+          <p class="mt-2"><strong>Quest completion criteria:</strong> Upload your review via Google Forms.</p>
         `,
         checklist: [
           "Collect your winter parcel from the Chiswick High Road InPost Locker",
           "Inspect the William Morris textile pattern on your wheat warmer to extract your next passkey",
           "Store the enclosed A6 watercolour book, Polychromos pencils, sharpener & return envelope safely for Quest 6",
-          "Upload a snapshot of your warmer via Google Forms"
+          "Upload your review via Google Forms."
         ],
         hasRecipeToggle: false,
         hasHoundVoucherCard: false
@@ -685,7 +703,7 @@
       unlockedIds: [],
       completedIds: [],
       selectedRecipe: "A",
-      activePhase: "ALL"
+      activePhase: "P2"
     };
 
     function safeLoadState() {
@@ -743,6 +761,16 @@
       if (labelEl) labelEl.textContent = isPaper ? "Midnight Fig" : "Paper";
     }
 
+    function updatePhaseFilterButtons() {
+      document.querySelectorAll(".phase-filter-btn").forEach(btn => {
+        if (btn.getAttribute("data-filter") === state.activePhase) {
+          btn.classList.add("active-filter");
+        } else {
+          btn.classList.remove("active-filter");
+        }
+      });
+    }
+
     function isUnlocked(mission) {
       return state.unlockedIds.includes(mission.id);
     }
@@ -777,6 +805,8 @@
       const rankEl = document.getElementById("adventurer-rank");
       if (scoreCountEl) scoreCountEl.textContent = totalScore.toLocaleString();
       if (rankEl) rankEl.textContent = getAdventurerRank(totalScore);
+
+      updatePhaseFilterButtons();
 
       const visibleMissions = MISSIONS.filter(m => state.activePhase === "ALL" || m.phase === state.activePhase);
 
@@ -1175,11 +1205,11 @@
         unlockedIds: [],
         completedIds: [],
         selectedRecipe: "A",
-        activePhase: "ALL"
+        activePhase: "P2"
       };
       saveState();
       closeResetModal();
-      setPhaseFilter("ALL");
+      setPhaseFilter("P2");
       showToast("Portal reset to initial sealed state (0 / 10 unlocked).");
     }
 
